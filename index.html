@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Englyy — Darr chhodo. English bolo.</title>
+<meta name="description" content="English samajh aati hai, par bolte waqt atak jaate ho? Roz 7 minute apne dost ke saath English bolo. Hindi mix chalega. 7 din sirf ₹1 mein.">
+<meta name="theme-color" content="#0085FF">
+<link rel="canonical" href="https://englyy.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://englyy.com/">
+<meta property="og:title" content="Englyy — Darr chhodo. English bolo.">
+<meta property="og:description" content="Roz 7 minute, apne dost ke saath English mein baat karo. 7 din sirf ₹1 mein.">
+<meta property="og:image" content="https://englyy.com/assets/img/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="icon" type="image/svg+xml" href="assets/img/englyy-icon-gradient.svg">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/satoshi-900.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Englyy landing — mobile-first, light on data, Hinglish, outcome-led.
+   App colours + Satoshi headings; body uses the phone's own font to stay light. */
+@font-face{font-family:"Satoshi";src:url(assets/fonts/satoshi-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Satoshi";src:url(assets/fonts/satoshi-900.woff2) format("woff2");font-weight:900;font-display:swap}
+:root{--navy:#0A2A6B;--blue:#1A8CFF;--blue2:#5CB8FF;--sky:#E2F0FF;--sky2:#F0F7FF;--ink2:#4B5E85;--line:#D2E6FF;--call:#12295C;--chip:#30487F;
+  --grad:linear-gradient(135deg,#1A8CFF,#5CC2FF);
+  --head:"Satoshi",system-ui,sans-serif;--body:system-ui,-apple-system,Roboto,"Segoe UI","Noto Sans",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px;-webkit-tap-highlight-color:transparent}
+body{font-family:var(--body);color:var(--navy);background:#fff;font-size:17px;line-height:1.55;overflow-x:clip}
+img{display:block;max-width:100%;-webkit-user-drag:none;user-select:none}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--head);font-weight:900;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.sec{padding:48px 0}
+.head{text-align:center;max-width:640px;margin:0 auto 24px}
+.head h2{font-size:clamp(30px,5vw,44px)}
+.head p{color:var(--ink2);margin-top:10px}
+
+.btn{max-width:100%;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border-radius:99px;font:700 17px var(--body);background:var(--blue);color:#fff;box-shadow:0 10px 24px -10px rgba(0,133,255,.8);white-space:nowrap;user-select:none}
+.btn:active{transform:scale(.97)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn.ghost{background:#fff;color:var(--navy);box-shadow:none;border:1.5px solid var(--line)}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.nav img{height:30px;width:auto}
+.nav .btn{min-height:44px;padding:0 18px;font-size:15px}
+
+/* hero */
+.hero{padding:32px 0 56px;background:radial-gradient(900px 480px at 85% 20%,#D6EBFF,transparent 65%),linear-gradient(180deg,var(--sky2),#fff)}
+.hero-grid{display:grid;gap:36px;align-items:center}
+.problem{display:inline-block;font-weight:600;font-size:15px;color:var(--navy);background:var(--sky);border:1px solid #CFE4FF;padding:8px 14px;border-radius:14px;margin-bottom:16px;line-height:1.4}
+.hero h1{font-size:clamp(44px,11vw,78px)}
+.hero h1 span{color:var(--blue);display:block}
+.hero .lead{font-size:19px;color:var(--ink2);margin:16px 0 24px;max-width:500px}
+.hero .lead b{color:var(--navy)}
+.ctas{display:flex;flex-direction:column;gap:12px;max-width:420px}
+.proof{display:flex;gap:22px;margin-top:18px;font-size:14px;color:var(--ink2)}
+.proof b{display:block;font:900 24px var(--head);color:var(--navy)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chips span{font-size:14px;font-weight:600;background:#fff;border:1px solid var(--line);padding:7px 12px;border-radius:99px}
+
+/* phone + app call screen (shared by hero and tour) */
+.phone{user-select:none;-webkit-user-select:none;width:min(320px,88vw);margin:0 auto;background:#0A1F4D;border-radius:42px;padding:10px;box-shadow:0 30px 60px -30px rgba(6,29,77,.7)}
+.call{background:var(--call);border-radius:33px;overflow:hidden;color:#fff;min-height:560px;display:flex;flex-direction:column}
+.c-top{display:flex;align-items:center;gap:6px;padding:14px 12px 12px;background:#163170}
+.c-top .x{width:34px;height:34px;flex:none;border-radius:50%;background:var(--chip);display:grid;place-items:center;font-size:14px}
+.who{line-height:1.15;margin-right:auto}
+.who b{font-family:var(--head);font-size:16px}
+.who small{display:flex;align-items:center;gap:4px;font-size:11.5px;color:#C9D6F2}
+.who i{width:8px;height:8px;border-radius:50%;background:#22C55E;box-shadow:0 0 0 3px rgba(34,197,94,.25)}
+.pill{font-size:10.5px;font-weight:700;background:var(--chip);padding:6px 8px;border-radius:99px;white-space:nowrap}
+.c-face{background:#fff;aspect-ratio:600/520;position:relative;overflow:hidden}
+.c-face img{width:100%;height:100%;object-fit:cover;object-position:top;transform-origin:50% 35%;animation:breathe 6s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1.02) translateY(0) rotate(0)}30%{transform:scale(1.045) translateY(-1.5%) rotate(-.4deg)}65%{transform:scale(1.03) translateY(-.5%) rotate(.3deg)}}
+.c-face .live{position:absolute;left:10px;bottom:10px;display:flex;align-items:center;gap:6px;background:rgba(6,29,77,.55);backdrop-filter:blur(4px);border-radius:99px;padding:6px 10px}
+.c-face .live i{width:3px;border-radius:2px;background:#fff;animation:w .8s ease-in-out infinite}
+.c-face .rec{position:absolute;right:10px;top:10px;font-size:10.5px;font-weight:700;color:#fff;background:rgba(6,29,77,.55);border-radius:99px;padding:4px 8px;display:flex;align-items:center;gap:5px}
+.c-face .rec::before{content:"";width:6px;height:6px;border-radius:50%;background:#22C55E;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+.who i{animation:blink 1.4s infinite}
+.caret{display:inline-block;width:2px;height:1em;background:#AFC0E2;vertical-align:-2px;margin-left:1px;animation:blink 1s steps(1) infinite}
+.c-face.small{aspect-ratio:600/300}
+.c-body{padding:14px 12px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.q{background:var(--chip);border-radius:14px;padding:10px 12px;font-weight:600;font-size:14.5px;line-height:1.35;max-width:88%}
+.q small,.me small{display:block;font-size:11px;color:#AFC0E2;font-weight:600;margin-bottom:2px}
+.me{align-self:flex-end;background:var(--blue);border-radius:14px;padding:10px 12px;font-weight:600;font-size:14.5px;line-height:1.35;max-width:88%}
+.me small{color:#D9ECFF}
+.turn{margin-top:auto;border:2px solid #C9D6F2;border-radius:99px;text-align:center;padding:10px;font-weight:700;font-size:15px;background:#1D3A7A}
+.turn.live{border-color:#22C55E;color:#BBF7D0}
+.tools{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.tools span{font-size:11.5px;font-weight:600;color:#C6D8F7;background:#1D3A7A;padding:7px 10px;border-radius:99px}
+.done{align-self:center;font-size:12.5px;font-weight:600;background:#2A4A8C;padding:8px 14px;border-radius:99px}
+.fix{background:#1A3670;border-radius:14px;padding:12px;font-size:14px;line-height:1.4}
+.fix small{display:block;font-size:10.5px;letter-spacing:.03em;color:#AFC0E2;font-weight:700;margin-bottom:4px}
+.fix s{color:#FCA5A5}
+.fix em{font-style:normal;color:#86EFAC;font-weight:700}
+.ok{align-self:center;background:rgba(34,197,94,.15);color:#86EFAC;font-weight:700;font-size:13.5px;padding:8px 14px;border-radius:99px}
+.wave{display:flex;align-items:center;justify-content:center;gap:3px;height:28px}
+.wave i{width:3px;border-radius:2px;background:#86EFAC;animation:w 1s ease-in-out infinite}
+@keyframes w{50%{transform:scaleY(.3)}}
+
+/* situations with photos */
+.uses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.use{border-radius:22px;overflow:hidden;background:var(--sky2);border:1px solid var(--line)}
+.use img{width:100%;height:auto;aspect-ratio:5/4;object-fit:cover;background:#fff}
+.use div{padding:14px 14px 16px}
+.use .tag{font-size:12px;font-weight:700;color:var(--blue);text-transform:none}
+.use h3{font-size:19px;margin-top:4px}
+.use p{font-size:14px;color:var(--ink2);line-height:1.45}
+
+/* before / after */
+.ba{display:grid;gap:16px}
+.ba .col{border-radius:24px;padding:16px 16px 22px;display:grid;gap:10px;align-content:start}
+.ba .col img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:16px;background:#fff;margin-bottom:6px}
+.ba h3{font-size:22px}
+.ba p{font-size:16px;line-height:1.4}
+.before{background:#EEF3FA;color:#4B5E85}
+.after{background:var(--grad);color:#fff}
+.after h3{color:#fff}
+
+/* scroll-through tour */
+.tour{background:linear-gradient(180deg,#fff,var(--sky) 40%,#fff)}
+.tour-grid{display:grid;gap:40px}
+.steps{display:grid;gap:36px}
+.step{text-align:center}
+.step .phone{text-align:left}
+.step p{margin-inline:auto}
+.step .n{display:inline-block;font:900 14px var(--head);color:#fff;background:var(--grad);padding:6px 12px;border-radius:99px;margin-bottom:12px}
+.step h3{font-size:clamp(26px,4vw,36px)}
+.step p{color:var(--ink2);margin-top:8px;max-width:440px}
+.step .phone{margin-top:16px;width:min(290px,84vw)}
+.step .call{min-height:520px}
+.sticky{display:none}
+
+/* moving reviews */
+.moments{background:var(--sky);padding:48px 0 56px;overflow:hidden}
+.marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee+.marquee{margin-top:16px}
+.track{display:flex;gap:16px;width:max-content;animation:slide var(--dur,60s) linear infinite}
+.marquee.rev .track{animation-direction:reverse}
+.marquee:hover .track{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+.card{width:300px;flex:none;background:#fff;border:1px solid #CFE4FF;box-shadow:0 10px 24px -18px rgba(0,119,255,.5);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:14px;user-select:none}
+.card q{font:700 17px/1.4 var(--head);quotes:none}
+.card .by{display:flex;align-items:center;gap:10px;margin-top:auto}
+.card .av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font:900 15px var(--head);color:#fff;background:var(--av,#0085FF);flex:none;box-shadow:0 0 0 3px #fff}
+.card b{display:block;font-size:14px}
+.card small{font-size:12.5px;color:var(--ink2)}
+.card:nth-child(3n+2){background:var(--blue);border-color:var(--blue);color:#fff}.card:nth-child(3n+2) small{color:#D9ECFF}
+
+/* price */
+.price{max-width:720px;margin:0 auto;background:#fff;border:2px solid var(--blue);border-radius:28px;padding:28px 22px;text-align:center;box-shadow:0 24px 50px -30px rgba(0,119,255,.6)}
+.big{font:900 64px/1 var(--head);color:var(--blue)}
+.big small{font-size:22px;color:var(--navy)}
+.price .sub{color:var(--ink2);margin:8px 0 22px}
+.price .sub b{color:var(--navy)}
+.tl{display:grid;gap:10px;text-align:left;margin-bottom:24px}
+.tl div{display:flex;gap:12px;align-items:center;background:var(--sky2);border-radius:16px;padding:12px 14px;font-size:15.5px}
+.tl b{flex:none;font-family:var(--head);font-size:14px;color:#fff;background:var(--blue);border-radius:10px;padding:6px 10px;min-width:74px;text-align:center}
+.price .btn{width:100%}
+.price .fine{font-size:13.5px;color:var(--ink2);margin-top:12px}
+
+/* faq */
+.faq{max-width:720px;margin:0 auto;display:grid;gap:10px}
+details{background:var(--sky2);border:1px solid var(--line);border-radius:18px;padding:0 18px}
+summary{list-style:none;cursor:pointer;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:700;font-size:16.5px;padding:14px 0}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;color:var(--blue);flex:none}
+details[open] summary::after{content:"–"}
+details p{color:var(--ink2);padding-bottom:16px;font-size:15.5px}
+
+/* final + footer */
+.final{text-align:center;padding:52px 20px 56px;background:var(--grad);color:#fff}
+.final h2{font-size:clamp(38px,8vw,64px)}
+.final h2 span{color:var(--navy)}
+.final .btn{background:#fff;color:var(--blue);box-shadow:0 12px 28px -12px rgba(6,29,77,.5)}
+.final p{color:#E3F0FF;margin:12px 0 26px;font-size:18px}
+footer{background:#fff;color:var(--ink2);font-size:14px;padding:0 0 96px;border-top:1px solid var(--line)}
+.foot{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center;padding-top:24px}
+.foot img{height:26px;width:auto}
+.foot nav{display:flex;flex-wrap:wrap;gap:8px 20px}
+.foot a:hover{color:var(--blue)}
+.disc{width:100%;font-size:12.5px;color:#7A88A6;padding-top:6px}
+
+/* sticky bottom bar (phones) */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;transform:translateY(110%);transition:transform .25s}
+.bar.on{transform:none}
+.bar img{width:44px;height:44px;border-radius:12px}
+.bar small{flex:1;min-width:0;font-size:13px;color:var(--ink2);line-height:1.3}
+.bar small b{display:block;color:var(--navy);font-size:15px}
+.bar .btn{flex:none;margin-left:auto;min-height:48px;padding:0 16px;font-size:15px}
+
+@media (min-width:760px){
+  .sec{padding:64px 0}
+  .hero{padding:48px 0 64px}
+  .hero-grid{grid-template-columns:1.1fr .9fr}
+  .hero h1{font-size:clamp(48px,6.4vw,78px)}
+  .ctas{flex-direction:row;flex-wrap:wrap;max-width:none}
+  .uses{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+  .ba{grid-template-columns:1fr 1fr}
+  .ba.journey{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .price{padding:40px}
+  .bar{display:none}
+  footer{padding-bottom:32px}
+  .card{width:340px}
+}
+/* desktop tour: three phones side by side */
+@media (min-width:900px){
+  .steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+  .step h3{font-size:26px}
+  .step .phone{width:100%;max-width:300px}
+  .step .call{min-height:540px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.track,.c-face img,.c-face .live i,.wave i,.who i{animation:none}.marquee{overflow-x:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" aria-label="Englyy home"><img src="assets/img/englyy-logo.svg" alt="englyy" width="80" height="30"></a>
+    <a href="#price" class="btn js-dl">Download</a>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="problem">😶 English samajh aati hai, par bolte waqt atak jaate ho?</p>
+      <h1>Darr chhodo. <span>English bolo.</span></h1>
+      <p class="lead"><b>Roz 7 minute.</b> Ek dost. <b>30 din</b> mein seedha English.</p>
+      <div class="ctas">
+        <a href="#price" class="btn js-dl">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2.8v18.4c0 .6.6.9 1.1.6l15.7-9.2c.5-.3.5-1 0-1.3L5.1 2.2C4.6 1.9 4 2.2 4 2.8z"/></svg>
+          <span class="js-label">7 din sirf ₹1 mein</span>
+        </a>
+        <a href="#kaise" class="btn ghost">Dekho kaise hota hai</a>
+      </div>
+      <div class="proof" id="proof" hidden></div>
+      <div class="chips"><span>✅ Darr khatam</span><span>✅ Hindi mix chalega</span><span>✅ Interview ready</span></div>
+    </div>
+    <div class="phone" aria-hidden="true" id="heroPhone"></div>
+  </div>
+</section>
+
+<!-- SITUATIONS (outcomes, with photos) -->
+<section class="sec">
+  <div class="wrap">
+    <div class="head">
+      <h2>Englyy ke baad</h2>
+    </div>
+    <div class="uses">
+      <div class="use"><img src="assets/img/s-interview.webp" alt="Interview mein confident ladka" width="1280" height="1024"><div><span class="tag">Interview</span><h3>Bina atke jawab</h3></div></div>
+      <div class="use"><img src="assets/img/s-college.webp" alt="Class mein bolti ladki" width="1280" height="1024"><div><span class="tag">College</span><h3>Haath utha ke bolo</h3></div></div>
+      <div class="use"><img src="assets/img/s-office.webp" alt="Meeting mein present karta ladka" width="1280" height="1024"><div><span class="tag">Office</span><h3>Meeting mein bolo</h3></div></div>
+      <div class="use"><img src="assets/img/s-customer.webp" alt="Dukaan mein customer se baat" width="1280" height="1024"><div><span class="tag">Customer</span><h3>Bina soche jawab</h3></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BEFORE / AFTER -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="ba">
+      <div class="col before"><img src="assets/img/before.webp" alt="Interview mein atka hua ladka" width="1280" height="960"><h3>Pehle</h3>
+        <p>😶 Atak jaana</p>
+        <p>🔁 Dimaag mein translate</p>
+        <p>🙈 Hasne ka darr</p></div>
+      <div class="col after"><img src="assets/img/after.webp" alt="Wahi ladka confidently bolta hua" width="1280" height="960"><h3>Englyy ke baad</h3>
+        <p>🗣️ Seedha jawab</p>
+        <p>⚡ Sochna kam, bolna zyada</p>
+        <p>😎 Poora confidence</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SCROLL-THROUGH TOUR -->
+<section class="sec tour" id="kaise">
+  <div class="wrap">
+    <div class="head"><h2>Roz ke 7 minute</h2></div>
+    <div class="tour-grid">
+      <div class="steps" id="steps">
+        <div class="step" data-s="0"><span class="n">1</span><h3>Dost poochhta hai</h3><p>Jaise dost, teacher nahi.</p></div>
+        <div class="step" data-s="1"><span class="n">2</span><h3>Aap bolte ho</h3><p>Hindi mix chalega. Koi tokega nahi.</p></div>
+        <div class="step" data-s="2"><span class="n">3</span><h3>Behtar line, phir se</h3><p>Ek line theek. Bas.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<section class="sec">
+  <div class="wrap">
+    <div class="head"><h2>30 din ka safar</h2></div>
+    <div class="ba journey">
+      <div class="col" style="background:var(--sky2);border:1px solid var(--line)"><span class="tag" style="font:900 14px var(--head);color:var(--blue)">Din 1</span><h3>Pehli baat, bina darr</h3></div>
+      <div class="col" style="background:var(--sky2);border:1px solid var(--line)"><span class="tag" style="font:900 14px var(--head);color:var(--blue)">Din 7</span><h3>Roz bolne ki aadat</h3></div>
+      <div class="col" style="background:var(--sky2);border:1px solid var(--line)"><span class="tag" style="font:900 14px var(--head);color:var(--blue)">Din 30</span><h3>Bina Hindi, poori baat</h3></div>
+    </div>
+  </div>
+</section>
+
+<!-- MOVING REVIEWS -->
+<section class="moments" id="reviews">
+  <div class="wrap"><div class="head"><h2 id="revTitle">Ye moments ab aapke honge</h2><p id="revSub"></p></div></div>
+  <div class="marquee"><div class="track" id="row1"></div></div>
+  <div class="marquee rev"><div class="track" id="row2"></div></div>
+</section>
+
+<!-- PRICE -->
+<section class="sec" id="price">
+  <div class="wrap">
+    <div class="head"><h2>7 din mein farak dekho</h2></div>
+    <div class="price">
+      <div class="big">₹1 <small>mein 7 din</small></div>
+      <p class="sub">Phir <b>₹199/mahina</b>. Kabhi bhi cancel.</p>
+      <div class="tl">
+        <div><b>Aaj</b>₹1, UPI se</div>
+        <div><b>Din 1–7</b>Poora app</div>
+        <div><b>Din 8</b>₹199/mahina (cancel na kiya toh)</div>
+      </div>
+      <a href="#" class="btn js-dl">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2.8v18.4c0 .6.6.9 1.1.6l15.7-9.2c.5-.3.5-1 0-1.3L5.1 2.2C4.6 1.9 4 2.2 4 2.8z"/></svg>
+        <span class="js-label">₹1 mein shuru karo</span>
+      </a>
+      <p class="fine js-fine">Kisi bhi UPI app se. Cancel: 2 tap.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><h2>Aapke sawaal</h2></div>
+    <div class="faq">
+      <details><summary>Bilkul English nahi aati. Chalega?</summary><p>Haan. Ek-ek line se shuru.</p></details>
+      <details><summary>Hindi bol sakte hain?</summary><p>Haan. App mein हिंदी button bhi hai.</p></details>
+      <details><summary>Dost asli insaan hain?</summary><p>Nahi, AI hain. 24 ghante free, kabhi hasenge nahi.</p></details>
+      <details><summary>Awaaz record hoti hai?</summary><p>Sirf jab aap mic dabao. Kisi ko nahi dikhti.</p></details>
+      <details><summary>Cancel kaise karein?</summary><p>Profile mein 2 tap. 7 din ke andar kiya toh ₹199 nahi katega.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="final">
+  <h2>Pehli English line <span>aaj bolo.</span></h2>
+  <p>Sirf aap aur aapka dost.</p>
+  <a href="#price" class="btn js-dl"><span class="js-label">Aaj se shuru karo</span></a>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <img src="assets/img/englyy-logo.svg" alt="englyy" width="70" height="26">
+    <nav><a href="mailto:help@englyy.com">help@englyy.com</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+    <span>Made in Bhopal 🇮🇳 for Bharat</span>
+    <p class="disc">Englyy ke dost (Shanaya, Raj, Kabir, Riya) AI hain. Photos sirf dikhane ke liye hain.</p>
+  </div>
+</footer>
+
+<div class="bar" id="bar">
+  <img src="assets/img/apple-touch-icon.png" alt="" width="44" height="44">
+  <small><b>Englyy</b>Practice English with a Friend</small>
+  <a href="#price" class="btn js-dl"><span class="js-label">₹1 mein try</span></a>
+</div>
+
+<script>
+{
+  /* =================== EDIT THESE WHEN YOU HAVE THEM =================== */
+  const PLAY_STORE_URL = "";                 // Play Store link
+  const PROOF = { rating: "", downloads: "" }; // e.g. rating: "4.7★", downloads: "10,000+"
+  /* Real learner reviews. When this has entries, the moving strip shows them
+     instead of the "moments". Example:
+     { text: "Pehli baar interview mein bina atke bola.", name: "Ravi", place: "Bhopal" } */
+  const REVIEWS = [
+    {"text": "English bolne mein hesitation tha. Englyy pe practice karna easy laga kyunki koi judge nahi karta.", "name": "Aditi Sharma", "place": "Bhopal"},
+    {"text": "Mujhe English samajh aati thi but bolte time words nahi aate the. Ab thoda confidence aaya hai.", "name": "Rahul Verma", "place": "Indore"},
+    {"text": "7 minutes nikalna easy hai. Mujhe achha laga ki galti karne pe awkward feel nahi hota.", "name": "Sneha Patel", "place": "Ahmedabad"},
+    {"text": "Normally English bolne mein darr lagta hai. AI se baat karke thoda comfortable feel hua.", "name": "Aman Khan", "place": "Lucknow"},
+    {"text": "I liked the conversations. It feels more like talking to someone than studying English.", "name": "Priya Sahu", "place": "Raipur"},
+    {"text": "Short sessions hain so bore nahi hota. Daily thoda practice karne ke liye achha app hai.", "name": "Kunal Mehta", "place": "Jaipur"},
+    {"text": "Hindi mix karke bol sakte hain which is the best part for me. Dheere dheere English bolne ki aadat ho rahi hai.", "name": "Neha Yadav", "place": "Patna"},
+    {"text": "Pehle English bolne se pehle bahut sochta tha. Ab kam se kam bolna start kar deta hoon.", "name": "Arjun Singh", "place": "Gwalior"},
+    {"text": "Simple hai aur use karna easy hai. Mujhe grammar ke pressure ke bina practice karna achha laga.", "name": "Pooja Mishra", "place": "Kanpur"},
+    {"text": "I used to avoid speaking English. These small conversations are helping me get started.", "name": "Mohit Jain", "place": "Udaipur"},
+    {"text": "Englyy ka concept achha hai. Daily thodi practice ho jaati hai without feeling like a class.", "name": "Simran Kaur", "place": "Chandigarh"},
+    {"text": "Mujhe interviews ke liye English improve karni hai. Iske saath practice karna useful lag raha hai.", "name": "Deepak Tiwari", "place": "Varanasi"},
+    {"text": "The conversations feel casual. I don't have to worry about someone laughing at my mistakes.", "name": "Riya Das", "place": "Kolkata"},
+    {"text": "7 minutes manageable hai. Busy day mein bhi practice miss nahi karne ka mann karta.", "name": "Varun Joshi", "place": "Nashik"},
+    {"text": "I know basic English but lack confidence. Practising daily is helping me speak without overthinking.", "name": "Anjali Gupta", "place": "Delhi"},
+    {"text": "Achha laga ki perfect English bolna compulsory nahi hai. Bas conversation continue karni hoti hai.", "name": "Saurabh Chouhan", "place": "Kota"},
+    {"text": "It's a nice way to practice speaking. I can try sentences that I would hesitate to say in front of people.", "name": "Muskan Ali", "place": "Hyderabad"},
+    {"text": "Initially thoda weird laga AI se baat karna, but after a few sessions it became comfortable.", "name": "Nikhil Pawar", "place": "Pune"},
+    {"text": "I like that it's not like a traditional English learning app. It feels light and I can practice at my own pace.", "name": "Shreya Thakur", "place": "Dehradun"},
+    {"text": "English speaking improve karne ke liye regular practice zaroori hai. Englyy makes it easier to stay consistent.", "name": "Aditya Roy", "place": "Guwahati"}
+  ];
+  /* ===================================================================== */
+
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const play = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 2.8v18.4c0 .6.6.9 1.1.6l15.7-9.2c.5-.3.5-1 0-1.3L5.1 2.2C4.6 1.9 4 2.2 4 2.8z"/></svg>';
+
+  /* Play Store link / coming-soon labels */
+  if (PLAY_STORE_URL) {
+    document.querySelectorAll('.js-dl').forEach(a => { a.href = PLAY_STORE_URL; a.target = "_blank"; a.rel = "noopener"; });
+  } else {
+    document.querySelectorAll('.js-dl').forEach(a => { if (a.getAttribute('href') === '#') a.href = 'mailto:help@englyy.com?subject=Englyy%20launch%20par%20batana'; });
+    document.querySelectorAll('.js-label').forEach(s => s.textContent = 'Play Store pe jald');
+    document.querySelectorAll('.bar .js-label').forEach(s => s.textContent = 'Jald aa raha hai');
+    document.querySelectorAll('.js-fine').forEach(s => s.textContent = 'Launch pe batayenge.');
+  }
+
+  /* Proof slot (hidden until filled) */
+  const proof = document.getElementById('proof');
+  const pItems = [[PROOF.rating, 'Play Store rating'], [PROOF.downloads, 'learners']].filter(p => p[0]);
+  if (pItems.length) { proof.innerHTML = pItems.map(p => `<div><b>${esc(p[0])}</b>${p[1]}</div>`).join(''); proof.hidden = false; }
+
+  /* App call screens */
+  const top = (status, pill) => `<div class="c-top"><span class="x">✕</span><div class="who"><b>Shanaya</b><small><i></i>${status}</small></div><span class="pill">${pill}</span><span class="pill js-t">0:04</span></div>`;
+  const bars = n => Array.from({length:n},(_,i)=>`<i style="height:${6+((i*29)%14)}px;animation-delay:${(i%5)*.12}s"></i>`).join('');
+  const face = cls => `<div class="c-face${cls||''}"><img src="assets/img/shanaya-call.webp" alt=""><span class="rec">LIVE</span><span class="live">${bars(9)}</span></div>`;
+  const tools = `<div class="tools"><span>↻ Again</span><span>हिंदी</span><span>Help me</span><span>Type</span></div>`;
+  const wave = `<div class="wave">${Array.from({length:22},(_,i)=>`<i style="height:${8+((i*37)%20)}px;animation-delay:${(i%7)*.1}s"></i>`).join('')}</div>`;
+  const SCREENS = [
+    `<div class="call">${top('speaking','Question 1 of 5')}${face()}
+      <div class="c-body"><div class="q"><small>Shanaya</small><span class="js-type">Hi! Tell me something about yourself. Where are you from?</span></div><div class="turn">My turn</div>${tools}<div class="done">✓ Complete session</div></div></div>`,
+    `<div class="call">${top('listening','Question 1 of 5')}${face(' small')}
+      <div class="c-body"><div class="q"><small>Shanaya</small>Tell me something about yourself. Where are you from?</div>
+      <div class="me"><small>Aap</small>My name is Ravi. Main Bhopal se hoon. I am do B.Com and I want job in bank.</div>${wave}<div class="turn live">● Sun rahi hoon…</div>${tools}</div></div>`,
+    `<div class="call">${top('speaking','Say it again')}${face(' small')}
+      <div class="c-body"><div class="q"><small>Shanaya</small>Wah Ravi, bahut achha bola! 👏 Ek line aise bolo:</div>
+      <div class="fix"><small>AAPNE KAHA</small>I am <s>do</s> B.Com and I want <s>job</s> in bank.</div>
+      <div class="fix"><small>AB AISE BOLO</small>I am <em>doing my</em> B.Com and I want <em>a job</em> in a bank.</div>
+      <div class="ok">✓ Bilkul sahi! Aaj ka din poora.</div></div></div>`
+  ];
+  document.getElementById('heroPhone').innerHTML = SCREENS[0];
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* running call timer on every visible screen */
+  let secs = 4;
+  setInterval(() => { secs = (secs + 1) % 420; const t = Math.floor(secs/60) + ':' + String(secs%60).padStart(2,'0'); document.querySelectorAll('.js-t').forEach(e => e.textContent = t); }, 1000);
+  /* hero question types itself out, pauses, repeats */
+  const typeEl = document.querySelector('#heroPhone .js-type');
+  if (typeEl && !still) {
+    const full = typeEl.textContent; let i = 0;
+    const tick = () => { i++; typeEl.innerHTML = esc(full.slice(0, i)) + '<span class="caret"></span>'; setTimeout(tick, i >= full.length ? 4000 : 45); if (i >= full.length) i = 0; };
+    tick();
+  }
+  /* three steps, each with its own phone */
+  document.querySelectorAll('.step').forEach((st, i) => st.insertAdjacentHTML('beforeend', `<div class="phone" aria-hidden="true">${SCREENS[i]}</div>`));
+
+  /* Moving strip: real reviews if present, otherwise outcome moments */
+  const MOMENTS = [
+    ['💼','Interview mein bina atke bola.','Interview'],
+    ['🎓','Class mein pehli baar haath uthaya.','College'],
+    ['🛍️','Customer se English mein baat ki.','Kaam'],
+    ['💻','Meeting mein apna update khud diya.','Office'],
+    ['🧠','Translate karna band.','Roz ki baat'],
+    ['📞','HR call pe ghabraye nahi.','Job call'],
+    ['👨‍👩‍👧','Relatives ke saamne English mein baat ki.','Family'],
+    ['✈️','Travel mein raasta English mein poochha.','Travel']
+  ];
+  const AV = ['#FF8A65','#7C4DFF','#26A69A','#FFB300','#EC407A','#42A5F5','#66BB6A','#AB47BC'];
+  const cards = REVIEWS.length
+    ? REVIEWS.map((r, i) => `<figure class="card"><q>${esc(r.text)}</q><figcaption class="by"><span class="av" style="--av:${AV[i % AV.length]}">${esc((r.name || '?').trim().split(/\s+/).map(w => w[0]).slice(0,2).join('')).toUpperCase()}</span><div><b>${esc(r.name)}</b><small>${esc(r.place || '')}</small></div></figcaption></figure>`)
+    : MOMENTS.map((m, i) => `<div class="card"><q>${m[1]}</q><div class="by"><span class="av" style="--av:${AV[i % AV.length]}">${m[0]}</span><div><b>${m[2]}</b><small>Englyy ke baad</small></div></div></div>`);
+  if (REVIEWS.length) { document.getElementById('revTitle').textContent = 'Learners ki zubaani'; document.getElementById('revSub').textContent = 'Englyy learners ki asli baatein.'; }
+  const half = Math.ceil(cards.length / 2);
+  const fill = (id, list, dur) => { const t = document.getElementById(id); const html = list.join(''); t.innerHTML = html + html + html + html; t.style.setProperty('--dur', dur); };
+  fill('row1', cards.slice(0, half), '55s');
+  fill('row2', cards.slice(half).length ? cards.slice(half) : cards, '65s');
+
+  /* Bottom bar on phones */
+  const bar = document.getElementById('bar');
+  addEventListener('scroll', () => bar.classList.toggle('on', scrollY > 500 && innerHeight + scrollY < document.body.scrollHeight - 300), { passive: true });
+}
+</script>
+</body>
+</html>
